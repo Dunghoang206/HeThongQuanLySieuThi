@@ -47,7 +47,6 @@
             this.grb_ThongTinLoaiSanPham.SuspendLayout();
             this.grb_TacVuTaiKhoan.SuspendLayout();
             this.grb_DanhSachTaiKhoan.SuspendLayout();
-            this.Load += new System.EventHandler(this.QuanLyTaiKhoan_Load);
             ((System.ComponentModel.ISupportInitialize)(this.dgv_TaiKhoan)).BeginInit();
             this.SuspendLayout();
             // 
@@ -238,6 +237,7 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "QuanLyTaiKhoan";
             this.Text = "QuanLyTaiKhoan";
+            this.Load += new System.EventHandler(this.QuanLyTaiKhoan_Load);
             this.grb_ThongTinLoaiSanPham.ResumeLayout(false);
             this.grb_ThongTinLoaiSanPham.PerformLayout();
             this.grb_TacVuTaiKhoan.ResumeLayout(false);

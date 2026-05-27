@@ -3,10 +3,6 @@
   "WorkspaceRootPath": "C:\\Users\\admin\\OneDrive\\Desktop\\M\u00F4n \u0110ang H\u1ECDc\\\u0110\u1ED3 \u00C1n 1\\QuanLySieuThi\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{4337B88A-990D-4540-A777-0A765F3C6904}|QuanLySieuThi\\QuanLySieuThi.csproj|c:\\users\\admin\\onedrive\\desktop\\m\u00F4n \u0111ang h\u1ECDc\\\u0111\u1ED3 \u00E1n 1\\quanlysieuthi\\quanlysieuthi\\gui\\quanlynhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{4337B88A-990D-4540-A777-0A765F3C6904}|QuanLySieuThi\\QuanLySieuThi.csproj|solutionrelative:quanlysieuthi\\gui\\quanlynhacungcap.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{4337B88A-990D-4540-A777-0A765F3C6904}|QuanLySieuThi\\QuanLySieuThi.csproj|c:\\users\\admin\\onedrive\\desktop\\m\u00F4n \u0111ang h\u1ECDc\\\u0111\u1ED3 \u00E1n 1\\quanlysieuthi\\quanlysieuthi\\gui\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
       "RelativeMoniker": "D:0:0:{4337B88A-990D-4540-A777-0A765F3C6904}|QuanLySieuThi\\QuanLySieuThi.csproj|solutionrelative:quanlysieuthi\\gui\\main.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
     }
@@ -18,11 +14,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "Main.cs [Design]",
               "DocumentMoniker": "C:\\Users\\admin\\OneDrive\\Desktop\\M\u00F4n \u0110ang H\u1ECDc\\\u0110\u1ED3 \u00C1n 1\\QuanLySieuThi\\QuanLySieuThi\\GUI\\Main.cs",
               "RelativeDocumentMoniker": "QuanLySieuThi\\GUI\\Main.cs",
@@ -36,18 +32,6 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{c93a910a-0fa6-4307-93a4-f2bd61ec7828}"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "QuanLyNhaCungCap.cs [Design]",
-              "DocumentMoniker": "C:\\Users\\admin\\OneDrive\\Desktop\\M\u00F4n \u0110ang H\u1ECDc\\\u0110\u1ED3 \u00C1n 1\\QuanLySieuThi\\QuanLySieuThi\\GUI\\QuanLyNhaCungCap.cs",
-              "RelativeDocumentMoniker": "QuanLySieuThi\\GUI\\QuanLyNhaCungCap.cs",
-              "ToolTip": "C:\\Users\\admin\\OneDrive\\Desktop\\M\u00F4n \u0110ang H\u1ECDc\\\u0110\u1ED3 \u00C1n 1\\QuanLySieuThi\\QuanLySieuThi\\GUI\\QuanLyNhaCungCap.cs [Design]",
-              "RelativeToolTip": "QuanLySieuThi\\GUI\\QuanLyNhaCungCap.cs [Design]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-05-25T05:10:46.531Z",
-              "EditorCaption": " [Design]"
             }
           ]
         },

@@ -20,14 +20,11 @@ namespace QuanLySieuThi
         {
             try
             {
-                drv_HoaDon.DataSource =
-                    bll.LayHoaDon();
+                drv_HoaDon.DataSource = bll.LayHoaDon();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    "Lỗi: " + ex.Message
-                );
+                MessageBox.Show("Không thể tải dữ liệu hóa đơn từ hệ thống!", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -43,121 +40,85 @@ namespace QuanLySieuThi
         }
 
         // ================= LOAD FORM =================
-        private void QuanLyHoaDon_Load(
-            object sender,
-            EventArgs e
-        )
+        private void QuanLyHoaDon_Load(object sender, EventArgs e)
         {
             LoadHoaDon();
         }
 
         // ================= THÊM =================
-        private void btn_ThemHoaDon_Click(
-            object sender,
-            EventArgs e
-        )
+        private void btn_ThemHoaDon_Click(object sender, EventArgs e)
         {
             try
             {
-                HoaDonDTO hd =
-                    new HoaDonDTO();
+                HoaDonDTO hd = new HoaDonDTO()
+                {
+                    MaHD = txt_MaHD.Text,
+                    MaNV = txt_MaNV.Text,
+                    MaKH = txt_MaKH.Text,
+                    NgayLap = DateTime.TryParse(txt_NgayLap.Text, out DateTime dt) ? dt : DateTime.MinValue,
+                    MaKM = txt_MaKM.Text
+                };
 
-                hd.MaHD = txt_MaHD.Text;
-                hd.MaNV = txt_MaNV.Text;
-                hd.MaKH = txt_MaKH.Text;
-
-                hd.NgayLap =
-                    DateTime.Parse(
-                        txt_NgayLap.Text
-                    );
-
-                hd.MaKM = txt_MaKM.Text;
-
-                MessageBox.Show(
-                    bll.ThemHoaDon(hd)
-                );
-
+                MessageBox.Show(bll.ThemHoaDon(hd));
                 LoadHoaDon();
-
                 ClearData();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    "Lỗi: " + ex.Message
-                );
+                MessageBox.Show("Thêm hóa đơn thất bại! Vui lòng kiểm tra lại thông tin.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         // ================= SỬA =================
-        private void btn_SuaHoaDon_Click(
-            object sender,
-            EventArgs e
-        )
+        private void btn_SuaHoaDon_Click(object sender, EventArgs e)
         {
             try
             {
-                HoaDonDTO hd =
-                    new HoaDonDTO();
+                HoaDonDTO hd = new HoaDonDTO()
+                {
+                    MaHD = txt_MaHD.Text,
+                    MaNV = txt_MaNV.Text,
+                    MaKH = txt_MaKH.Text,
+                    NgayLap = DateTime.TryParse(txt_NgayLap.Text, out DateTime dt) ? dt : DateTime.MinValue,
+                    MaKM = txt_MaKM.Text
+                };
 
-                hd.MaHD = txt_MaHD.Text;
-                hd.MaNV = txt_MaNV.Text;
-                hd.MaKH = txt_MaKH.Text;
-
-                hd.NgayLap =
-                    DateTime.Parse(
-                        txt_NgayLap.Text
-                    );
-
-                hd.MaKM = txt_MaKM.Text;
-
-                MessageBox.Show(
-                    bll.SuaHoaDon(hd)
-                );
-
+                MessageBox.Show(bll.SuaHoaDon(hd));
                 LoadHoaDon();
-
                 ClearData();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    "Lỗi: " + ex.Message
-                );
+                MessageBox.Show("Cập nhật thông tin hóa đơn thất bại!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         // ================= XÓA =================
-        private void btn_XoaHoaDon_Click(
-            object sender,
-            EventArgs e
-        )
+        private void btn_XoaHoaDon_Click(object sender, EventArgs e)
         {
             try
             {
-                MessageBox.Show(
-                    bll.XoaHoaDon(
-                        txt_MaHD.Text
-                    )
-                );
+                HoaDonDTO hd = new HoaDonDTO()
+                {
+                    MaHD = txt_MaHD.Text,
+                    MaNV = txt_MaNV.Text,
+                    MaKH = txt_MaKH.Text,
+                    NgayLap = DateTime.TryParse(txt_NgayLap.Text, out DateTime dt) ? dt : DateTime.MinValue,
+                    MaKM = txt_MaKM.Text
+                };
 
+                MessageBox.Show(bll.XoaHoaDon(hd));
                 LoadHoaDon();
-
                 ClearData();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    "Lỗi: " + ex.Message
-                );
+                MessageBox.Show("Xóa hóa đơn thất bại! Hóa đơn này có thể đang chứa sản phẩm chi tiết.", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
         // ================= TÌM KIẾM =================
-        private void btn_TimKiemHoaDon_Click(
-    object sender,
-    EventArgs e
-)
+        private void btn_TimKiemHoaDon_Click(object sender, EventArgs e)
         {
             try
             {
@@ -165,137 +126,45 @@ namespace QuanLySieuThi
 
                 if (!string.IsNullOrWhiteSpace(txt_MaHD.Text))
                     tuKhoa = txt_MaHD.Text.Trim();
-
                 else if (!string.IsNullOrWhiteSpace(txt_MaNV.Text))
                     tuKhoa = txt_MaNV.Text.Trim();
-
                 else if (!string.IsNullOrWhiteSpace(txt_MaKH.Text))
                     tuKhoa = txt_MaKH.Text.Trim();
-
                 else if (!string.IsNullOrWhiteSpace(txt_MaKM.Text))
                     tuKhoa = txt_MaKM.Text.Trim();
 
-                DataTable dt =
-                    new DataTable();
+                DataTable dt = new DataTable();
+                MessageBox.Show(bll.TimKiemHoaDon(tuKhoa, ref dt));
 
-                MessageBox.Show(
-                    bll.TimKiemHoaDon(
-                        tuKhoa,
-                        ref dt
-                    )
-                );
-
-                drv_HoaDon.DataSource =
-                    dt;
+                drv_HoaDon.DataSource = dt;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
-                MessageBox.Show(
-                    "Lỗi: " + ex.Message
-                );
+                MessageBox.Show("Quá trình tìm kiếm gặp lỗi hệ thống!", "Lỗi", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         // ================= CLICK DATAGRIDVIEW =================
-        private void drv_HoaDon_CellContentClick(
-            object sender,
-            DataGridViewCellEventArgs e
-        )
+        private void drv_HoaDon_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0)
             {
-                DataGridViewRow row =
-                    drv_HoaDon.Rows[e.RowIndex];
+                DataGridViewRow row = drv_HoaDon.Rows[e.RowIndex];
 
-                txt_MaHD.Text =
-                    row.Cells["MaHD"].Value.ToString();
-
-                txt_MaNV.Text =
-                    row.Cells["MaNV"].Value.ToString();
-
-                txt_MaKH.Text =
-                    row.Cells["MaKH"].Value.ToString();
-
-                txt_NgayLap.Text =
-                    Convert.ToDateTime(
-                        row.Cells["NgayLap"].Value
-                    ).ToString("yyyy-MM-dd");
-
-                txt_MaKM.Text =
-                    row.Cells["MaKM"].Value.ToString();
-
-                txt_TongTien.Text =
-                    row.Cells["TongTien"].Value.ToString();
+                txt_MaHD.Text = row.Cells["MaHD"].Value.ToString();
+                txt_MaNV.Text = row.Cells["MaNV"].Value.ToString();
+                txt_MaKH.Text = row.Cells["MaKH"].Value.ToString();
+                txt_NgayLap.Text = Convert.ToDateTime(row.Cells["NgayLap"].Value).ToString("yyyy-MM-dd");
+                txt_MaKM.Text = row.Cells["MaKM"].Value.ToString();
+                txt_TongTien.Text = row.Cells["TongTien"].Value.ToString();
             }
         }
 
         // ================= FORM CHI TIẾT =================
-        private void btn_FormChiTietHoaDon_Click(
-            object sender,
-            EventArgs e
-        )
+        private void btn_FormChiTietHoaDon_Click(object sender, EventArgs e)
         {
-            QuanLyChiTietHoaDon f =
-                new QuanLyChiTietHoaDon();
-
+            QuanLyChiTietHoaDon f = new QuanLyChiTietHoaDon();
             f.Show();
-        }
-
-        // ================= EVENT RỖNG =================
-        private void txt_MaHD_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void txt_MaNV_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void txt_MaKH_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void txt_NgayLap_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void txt_MaKM_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void txt_TongTien_TextChanged(
-            object sender,
-            EventArgs e
-        )
-        {
-
-        }
-
-        private void grb_ThongTinHoaDon_Enter(
-            object sender,
-            EventArgs e
-        )
-        {
-
         }
     }
 }

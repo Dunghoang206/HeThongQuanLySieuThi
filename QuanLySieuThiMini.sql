@@ -712,6 +712,16 @@ END
 GO
 --
 
+CREATE PROCEDURE sp_XoaChiTietHoaDon
+@MaCTHD NVARCHAR(10)
+AS
+BEGIN
+DELETE FROM ChiTietHoaDon
+WHERE MaCTHD = @MaCTHD
+END
+GO
+--
+
 CREATE PROCEDURE sp_TimChiTietHoaDon
 @TuKhoa NVARCHAR(100)
 AS
@@ -744,14 +754,17 @@ ON ChiTietHoaDon
 AFTER INSERT, UPDATE, DELETE
 AS
 BEGIN
-    UPDATE HoaDon
-    SET TongTien =
+    UPDATE hd
+    SET hd.TongTien =
     (
-        SELECT ISNULL(SUM(ThanhTien),0)
-        FROM ChiTietHoaDon
-        WHERE MaHD = HoaDon.MaHD
-    )
-    WHERE MaHD IN
+        SELECT ISNULL(SUM(ct.ThanhTien),0)
+        FROM ChiTietHoaDon ct
+        WHERE ct.MaHD = hd.MaHD
+    ) * (1 - ISNULL(km.GiamGia, 0))
+    FROM HoaDon hd
+    LEFT JOIN KhuyenMai km
+        ON hd.MaKM = km.MaKM
+    WHERE hd.MaHD IN
     (
         SELECT MaHD FROM inserted
         UNION

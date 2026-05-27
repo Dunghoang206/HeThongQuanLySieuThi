@@ -1,4 +1,5 @@
-﻿using System.Data;
+﻿using System;
+using System.Data;
 using QuanLySieuThi.DAL;
 using QuanLySieuThi.DTO;
 
@@ -16,69 +17,138 @@ namespace QuanLySieuThi.BLL
         }
 
         // ================= THÊM =================
-        public string ThemHoaDon(
-            HoaDonDTO hd
-        )
+        public string ThemHoaDon(HoaDonDTO hd)
         {
-            if (
-                string.IsNullOrEmpty(
-                    hd.MaHD
-                )
-               )
+            if (string.IsNullOrWhiteSpace(hd.MaHD))
             {
-                return "Thiếu mã hóa đơn";
+                return
+                    "Mã hóa đơn không được để trống";
             }
 
-            bool kq =
-                dal.ThemHoaDon(hd);
+            if (hd.NgayLap == DateTime.MinValue)
+            {
+                return
+                    "Ngày lập không được để trống";
+            }
 
-            return kq
-                ? "Thêm hóa đơn thành công"
-                : "Thêm hóa đơn thất bại";
+            if (string.IsNullOrWhiteSpace(hd.MaNV))
+            {
+                return
+                    "Mã nhân viên không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKH))
+            {
+                return
+                    "Mã khách hàng không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKM))
+            {
+                return
+                    "Mã khuyến mãi không được để trống";
+            }
+
+            bool kq = dal.ThemHoaDon(hd);
+
+            if (kq)
+            {
+                return
+                    "Thêm hóa đơn thành công";
+            }
+
+            return
+                "Thêm hóa đơn thất bại";
         }
 
         // ================= SỬA =================
-        public string SuaHoaDon(
-            HoaDonDTO hd
-        )
+        public string SuaHoaDon(HoaDonDTO hd)
         {
-            if (
-                string.IsNullOrEmpty(
-                    hd.MaHD
-                )
-               )
+            if (string.IsNullOrWhiteSpace(hd.MaHD))
             {
-                return "Chưa chọn mã hóa đơn";
+                return
+                    "Chưa chọn mã hóa đơn";
             }
 
-            bool kq =
-                dal.SuaHoaDon(hd);
+            if (hd.NgayLap == DateTime.MinValue)
+            {
+                return
+                    "Ngày lập không được để trống";
+            }
 
-            return kq
-                ? "Sửa hóa đơn thành công"
-                : "Sửa hóa đơn thất bại";
+            if (string.IsNullOrWhiteSpace(hd.MaNV))
+            {
+                return
+                    "Mã nhân viên không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKH))
+            {
+                return
+                    "Mã khách hàng không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKM))
+            {
+                return
+                    "Mã khuyến mãi không được để trống";
+            }
+
+            bool kq = dal.SuaHoaDon(hd);
+
+            if (kq)
+            {
+                return
+                    "Sửa hóa đơn thành công";
+            }
+
+            return
+                "Sửa hóa đơn thất bại";
         }
 
         // ================= XOÁ =================
-        public string XoaHoaDon(
-            string maHD
-        )
+        public string XoaHoaDon(HoaDonDTO hd)
         {
-            if (
-                string.IsNullOrEmpty(
-                    maHD
-                )
-               )
+            if (string.IsNullOrWhiteSpace(hd.MaHD))
             {
-                return "Chưa chọn mã hóa đơn";
+                return
+                    "Chưa chọn mã hóa đơn";
             }
 
-            bool kq =
-                dal.XoaHoaDon(maHD);
+            if (hd.NgayLap == DateTime.MinValue)
+            {
+                return
+                    "Ngày lập không được để trống";
+            }
 
-            return kq
-                ? "Xóa hóa đơn thành công"
-                : "Xóa hóa đơn thất bại";
+            if (string.IsNullOrWhiteSpace(hd.MaNV))
+            {
+                return
+                    "Mã nhân viên không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKH))
+            {
+                return
+                    "Mã khách hàng không được để trống";
+            }
+
+            if (string.IsNullOrWhiteSpace(hd.MaKM))
+            {
+                return
+                    "Mã khuyến mãi không được để trống";
+            }
+
+            bool kq = dal.XoaHoaDon(hd.MaHD);
+
+            if (kq)
+            {
+                return
+                    "Xóa hóa đơn thành công";
+            }
+
+            return
+                "Xóa hóa đơn thất bại";
         }
 
         // ================= TÌM KIẾM =================

@@ -80,8 +80,8 @@ namespace QuanLySieuThi.DAL
 
         // ================= SỬA =================
         public int SuaKhachHang(
-            KhachHangDTO kh
-        )
+    KhachHangDTO kh
+)
         {
             conn.Open();
 

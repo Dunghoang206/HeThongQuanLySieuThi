@@ -35,14 +35,13 @@
             System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
             this.Chart_LoaiSanPham = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.panel2 = new System.Windows.Forms.Panel();
             this.Chart_DoanhThuNam = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.panel1.SuspendLayout();
-            this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Chart_LoaiSanPham)).BeginInit();
+            this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.Chart_DoanhThuNam)).BeginInit();
-            this.Load += new System.EventHandler(this.QuanLyThongKe_Load);
             this.SuspendLayout();
             // 
             // panel1
@@ -52,14 +51,6 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(540, 599);
             this.panel1.TabIndex = 2;
-            // 
-            // panel2
-            // 
-            this.panel2.Controls.Add(this.Chart_DoanhThuNam);
-            this.panel2.Location = new System.Drawing.Point(558, 12);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(531, 599);
-            this.panel2.TabIndex = 3;
             // 
             // Chart_LoaiSanPham
             // 
@@ -76,6 +67,14 @@
             this.Chart_LoaiSanPham.Size = new System.Drawing.Size(534, 593);
             this.Chart_LoaiSanPham.TabIndex = 1;
             this.Chart_LoaiSanPham.Click += new System.EventHandler(this.Chart_LoaiSanPham_Click);
+            // 
+            // panel2
+            // 
+            this.panel2.Controls.Add(this.Chart_DoanhThuNam);
+            this.panel2.Location = new System.Drawing.Point(558, 12);
+            this.panel2.Name = "panel2";
+            this.panel2.Size = new System.Drawing.Size(531, 599);
+            this.panel2.TabIndex = 3;
             // 
             // Chart_DoanhThuNam
             // 
@@ -106,9 +105,10 @@
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "QuanLyThongKe";
             this.Text = "QuanLyThongKe";
+            this.Load += new System.EventHandler(this.QuanLyThongKe_Load);
             this.panel1.ResumeLayout(false);
-            this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.Chart_LoaiSanPham)).EndInit();
+            this.panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.Chart_DoanhThuNam)).EndInit();
             this.ResumeLayout(false);
 
